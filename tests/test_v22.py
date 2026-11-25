@@ -485,6 +485,9 @@ def test_P01_all_v21_parameters_preserved():
     for name, (cls, msg, va, rect) in p21.items():
         assert name in p22, name
         c2, m2, va2, r2 = p22[name]
+        # hardware panel (rc5 + panel): layout moved; positions are checked against the
+        # panel spec in test_P08 instead of V2.1's rectangles
+        rect = r2 = None
         if name in STEP_CHANGED:
             assert (cls, msg, rect) == (c2, m2, r2), name
             assert va["parameter_type"] == 2 and va2["parameter_type"] == 0
@@ -576,7 +579,11 @@ def test_B02_version_strings_consistent():
     patch = json.load(open(os.path.join(ROOT, "device", "Tubby Filter.maxpat")))["patcher"]
     assert "v2.2.0-rc5" in src and man["version"] == "2.2.0-rc5" and "2.2.0-rc5" in patch["description"]
     texts = [b["box"].get("text", "") for b in patch["boxes"]]
-    assert "gen~ @title tubby_v2_2" in texts and any("v2.2" in t for t in texts)
+    assert "gen~ @title tubby_v2_2" in texts
+    # the visible version string is printed on the hardware panel's faceplate
+    sys.path.insert(0, os.path.join(ROOT, "src"))
+    import panel_spec
+    assert "v2.2" in panel_spec.SPEC["subtitle"]
 
 
 # ======================================================================== T: validation tools
@@ -683,3 +690,43 @@ def test_P06_float_parameters_modulatable_enums_not():
         ["Reso", "Drive", "Output", "Glide", "Click", "Mix", "Motion", "Tubby Filter", "Filter R"])
     assert all(v["parameter_modmode"] == 3 for v in floats)
     assert all("parameter_modmode" not in v for v in enums)
+
+
+def test_P08_hardware_panel_controls_overlay_their_images():
+    """Hardware panel: every Live control sits exactly on its own image (fpic), drawn
+    before it (so the transparent control is on top), driven through expr -> prepend
+    offset 0; frame expressions span the full filmstrip over each control's range;
+    every referenced image exists next to the device in 1x and @2x."""
+    sys.path.insert(0, os.path.join(ROOT, "src"))
+    import panel_spec
+    patch = json.load(open(os.path.join(ROOT, "device", "Tubby Filter.maxpat")))["patcher"]
+    order = [b["box"]["id"] for b in patch["boxes"]]
+    B = {b["box"]["id"]: b["box"] for b in patch["boxes"]}
+    L = {(l["patchline"]["source"][0], l["patchline"]["destination"][0]) for l in patch["lines"]}
+    ctrls = [b for b in B.values() if "saved_attribute_attributes" in b and b["maxclass"] != "fpic"]
+    assert len(ctrls) == 13
+    for c in ctrls:
+        i = c["id"]; pic = B[i + "-pic"]
+        assert pic["maxclass"] == "fpic" and pic["presentation_rect"] == c["presentation_rect"], i
+        assert order.index(i + "-pic") < order.index(i), i
+        assert (i, i + "-frm") in L and (i + "-frm", i + "-off") in L and (i + "-off", i + "-pic") in L, i
+        assert B[i + "-off"]["text"] == "prepend offset 0"
+        va = c["saved_attribute_attributes"]["valueof"]
+        h = c["presentation_rect"][3]
+        expr = B[i + "-frm"]["text"][5:]
+        ev = lambda v: eval(expr.replace("$f1", repr(float(v))), {"int": int, "max": max, "min": min, "pow": pow})
+        if c["maxclass"] == "live.tab":
+            n = len(va["parameter_enum"])
+            assert c["num_lines_presentation"] == n
+            assert [ev(k) for k in range(n)] == [-k * h for k in range(n)]
+            items = panel_spec.SPEC["toggles"][i]["items"]
+            assert [x.replace(" ", "").lower() for x in items] == [x.lower() for x in va["parameter_enum"]], i
+        elif i in ("step", "stepr"):
+            assert [ev(k) for k in range(12)] == [-k * h for k in range(12)]
+            assert ev(4.49) == -4 * h and ev(4.5) == -5 * h          # same rounding as the DSP
+        else:
+            lo, hi = va["parameter_mmin"], va["parameter_mmax"]
+            assert ev(lo) == 0 and ev(hi) == -100 * h, i
+            assert all(c[k] == [0.0, 0.0, 0.0, 0.0] for k in ("activedialcolor", "dialcolor", "needlecolor")), i
+        for name in (pic["pic"], pic["pic"].replace(".png", "@2x.png")):
+            assert os.path.exists(os.path.join(ROOT, "device", name)), name

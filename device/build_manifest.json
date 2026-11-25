@@ -1,6 +1,7 @@
 {
  "version": "2.2.0-rc5",
+ "panel": "hardware replica (src/panel_spec.py, src/hwpanel.py)",
  "src/tubby_filter.genexpr": "5276d7ece6324f8b7249445b0c58a6c848d94a7861e85f6cc9cd3dac72213280",
- "device/Tubby Filter.maxpat": "c382346a7482fc8a4a36a10cd8cbdbc59fbd2d61a4cd2b2b018b09a7f4cbc453",
- "device/Tubby Filter.amxd": "b63313bbec62c2ae8a066bbc5da429c265a65ef96a2a3c072a89c4b953efbc1e"
+ "device/Tubby Filter.maxpat": "426a91014ff7fb909720065d7112460640dfe5b0440f65cb2827221360530eac",
+ "device/Tubby Filter.amxd": "38885563ed22227696a0eba53c45247592fdd8e48e66794b32b36d89599c5fed"
 }

@@ -47,7 +47,8 @@ This is a **character model, not a circuit clone**. It is not affiliated with or
 
 ## Install
 
-1. Drag [`device/Tubby Filter.amxd`](device/Tubby%20Filter.amxd) onto an audio track.
+1. Copy the `device` folder's `Tubby Filter.amxd` **and its `tubby_*.png` panel images** into the same folder (for example your User Library), then drag the .amxd onto an audio track. The panel images must stay next to the device.
+   Optional: open the device in Max (the device's Edit button) and click **Freeze**, then save, to store the images inside the .amxd.
 2. If Live rejects the device, open [`device/Tubby Filter.maxpat`](device/Tubby%20Filter.maxpat) in Max and choose **File → Save As Device…**.
 
 See [Windows build instructions](docs/BUILD_WINDOWS.md).

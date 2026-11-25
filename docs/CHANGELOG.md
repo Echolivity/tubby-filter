@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased (branch `hw-panel`) — hardware-replica panel
+
+**Not yet tested in Live.** DSP unchanged: the embedded gen~ source is byte-identical to 2.2.0-rc5.
+
+### Changed
+- New front panel in console-green painted metal with cream legends: a chicken-head FILTER step selector with all 12 steps printed around it, a smaller FILTER R selector, black knobs with spun-aluminium caps, and bat-handle switches for SLOPE, STEREO (3-position), DRIVE CAL and MODE. Device width 424 → 560 px.
+- Each control is the same Live parameter as before (same name, type, range, default and message), made transparent and laid exactly over its image. Sets, presets, automation and Live mappings are unaffected. The step names still show in readout windows.
+- Panel images (`device/tubby_*.png`, 1x and @2x) are rendered by `src/render_panel.py` from `src/panel_spec.py` using the shared `src/hwpanel.py`. They must sit next to the .amxd, or be embedded with Max's Freeze.
+- `--v21` and `--candidate` builds are unchanged and still byte-identical.
+
+### Tests
+- `P01` no longer pins V2.1's control rectangles (the layout changed on purpose). All parameter definitions are still compared.
+- New `P08`: every control overlays its own image, is drawn above it, drives it through `expr → prepend offset 0`, spans its full filmstrip, and its images exist in 1x and @2x.
+- `test_ui_parameters_cover_dsp_and_keep_v2_names` ignores the panel's image-offset messages.
+
 ## 2.2.0-rc1 — Motion; release-candidate validation
 
 **Labels:**

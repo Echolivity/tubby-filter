@@ -28,6 +28,13 @@ if "--candidate" in sys.argv:
     del sys.argv[i:i + 2]
     FLAVOUR, VERSION = "candidate", "2.2.0-candidate (EXPERIMENTAL)"
 V21 = FLAVOUR == "v21"
+# Hardware-replica panel (rendered images under transparent Live controls) for the
+# release flavour only; the --v21 and --candidate builds stay byte-identical.
+HW = FLAVOUR == "v22"
+if HW:
+    sys.path.insert(0, HERE)
+    import hwpanel, panel_spec
+    SPEC = panel_spec.SPEC
 HAS_MOTION = FLAVOUR in ("v22", "candidate")
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "device")
@@ -76,7 +83,7 @@ AMBER = [0.96, 0.63, 0.20, 1.0]
 
 boxes.append({"box": {"id": "panel", "maxclass": "panel", "numinlets": 1, "numoutlets": 0,
                       "background": 1, "bgcolor": PANEL, "rounded": 0, "presentation": 1,
-                      "presentation_rect": [0, 0, 424, 169], "patching_rect": [700, 10, 60, 40]}})
+                      "presentation_rect": [0, 0, SPEC["W"] if HW else 424, 169], "patching_rect": [700, 10, 60, 40]}})
 
 def comment(i, text, px, py, w=80, size=9.0, color=CREAM, bold=0):
     boxes.append({"box": {"id": i, "maxclass": "live.comment", "text": text, "numinlets": 1,
@@ -84,8 +91,16 @@ def comment(i, text, px, py, w=80, size=9.0, color=CREAM, bold=0):
                           "presentation": 1, "presentation_rect": [px, py, w, 14],
                           "patching_rect": [700, 60 + len(boxes) * 2, w, 18]}})
 
-comment("title", "TUBBY FILTER", 8, 4, 120, 10.5, AMBER, 1)
-comment("sub", {"v21": "stepped hi-pass · console drive · v2.1",
+if HW:
+    # shown only if the panel images are missing (the faceplate image covers it)
+    comment("nopics", "Panel images not found: keep the tubby_*.png files next to the .amxd, "
+            "or open the device in Max and Freeze it.", 12, 60, 400, 9.0)
+    boxes[-1]["box"]["background"] = 1
+    boxes.append({"box": hwpanel.fpic_box("faceplate", hwpanel.image_name(SPEC, "faceplate"),
+                                          hwpanel.rect(SPEC, "faceplate"), (1200, 10), background=True)})
+else:
+  comment("title", "TUBBY FILTER", 8, 4, 120, 10.5, AMBER, 1)
+  comment("sub", {"v21": "stepped hi-pass · console drive · v2.1",
                 "v22": "stepped hi-pass · console drive · v2.2",
                 "candidate": "v2.2 candidate · EXPERIMENTAL"}[FLAVOUR], 8, 152, 220, 8.0)
 
@@ -109,7 +124,42 @@ x = [30]
 STEPS = ["FLAT", "70", "100", "150", "250", "500", "1k", "2k", "3k", "5k", "7.5k", "10k"]
 PARAMS = []   # (box id, long name, short name), in panel order
 
+# control id -> (image kind, spec key, expr) for the hardware panel
+HWMAP = {}
+if HW:
+    def _k(key, lo=0.0, hi=100.0, exp=1.0):
+        return ("knob", key, hwpanel.knob_frame_expr(hwpanel.rect(SPEC, "knob", key)[3], lo, hi, exp))
+    HWMAP = {
+        "step": ("rotary", "step", f"-int(max(0, min(11, $f1)) + 0.5) * {SPEC['rotary']['step']['box']}"),
+        "stepr": ("rotary", "stepr", f"-int(max(0, min(11, $f1)) + 0.5) * {SPEC['rotary']['stepr']['box']}"),
+        "reso": _k("reso", 0.5, 8.0, 2.0), "drive": _k("drive"), "outlvl": _k("outlvl", -24.0, 12.0),
+        "glide": _k("glide", 0.0, 2000.0, 3.0), "click": _k("click"), "blend": _k("blend"),
+        "motion": _k("motion"),
+        "slope": ("toggle", "slope", hwpanel.index_frame_expr(36)),
+        "stereo": ("toggle", "stereo", hwpanel.index_frame_expr(36)),
+        "comp": ("toggle", "comp", hwpanel.index_frame_expr(36)),
+        "mode": ("toggle", "mode", hwpanel.index_frame_expr(36)),
+    }
+
+
 def control(i, cls, longname, short, msg, va, prect, outs, info, extra=None):
+    if i in HWMAP:
+        kind, key, expr = HWMAP[i]
+        prect = hwpanel.rect(SPEC, kind, key)
+        extra = dict(extra or {})
+        if cls == "live.dial":
+            extra = {k: v for k, v in extra.items() if k not in ("activedialcolor", "textcolor", "dialcolor")}
+            extra.update(hwpanel.CLEAR_DIAL)
+        elif cls == "live.tab":
+            n = len(va["parameter_enum"])
+            extra = {"fontsize": extra.get("fontsize", 8.5), **hwpanel.CLEAR_TAB,
+                     "num_lines_patching": n, "num_lines_presentation": n}
+        # the image goes in first so the (transparent) control is drawn on top of it
+        boxes.append({"box": hwpanel.fpic_box(i + "-pic", hwpanel.image_name(SPEC, kind, key), prect,
+                                              (1200, 200 + len(boxes) * 3))})
+        obj(i + "-frm", "expr " + expr, 1, 1, 1200, 400 + len(boxes) * 3, 260)
+        obj(i + "-off", "prepend offset 0", 1, 1, 1200, 430 + len(boxes) * 3, 110)
+        link(i, 0, i + "-frm", 0); link(i + "-frm", 0, i + "-off", 0); link(i + "-off", 0, i + "-pic", 0)
     va = dict(va)
     va.update({"parameter_longname": longname, "parameter_shortname": short,
                "parameter_initial_enable": 1, "parameter_annotation_name": longname,
@@ -173,8 +223,15 @@ if FLAVOUR == "v22":
             [110, 44, 52, 62], ["", "float"],
             "Right-side cutoff (snaps to the nearest step). Active only in Dual stereo mode.",
             dict(DIALCOL, shownumber=0))
-    step_label("step", [10, 126, 96, 16], 10.5)
-    step_label("stepr", [106, 92, 60, 14], 8.5)
+    if HW:
+        step_label("step", list(panel_spec.STEP_READOUT), 8.5)
+        step_label("stepr", list(panel_spec.STEPR_READOUT), 8.5)
+        for d in ("step-lbl", "stepr-lbl"):
+            [b for b in boxes if b["box"]["id"] == d][0]["box"].update(
+                {"fontname": "Arial Bold", "textcolor": [0.93, 0.89, 0.78, 1.0]})
+    else:
+        step_label("step", [10, 126, 96, 16], 10.5)
+        step_label("stepr", [106, 92, 60, 14], 8.5)
 else:
     # big stepped selector (same longname/enum as v1's menu => automation & sets still map)
     control("step", "live.dial", "Tubby Filter", "Filter", "knob",
@@ -214,7 +271,8 @@ if HAS_MOTION:
 TABCOL = {"activebgoncolor": AMBER, "textcolor": CREAM, "activetextoncolor": [0.1, 0.1, 0.1, 1],
           "bgcolor": [0.08, 0.1, 0.09, 1.0], "fontsize": 8.5}
 def tab(i, name, items, init, py, msg, info):
-    comment(i + "-lbl", name.upper(), 332, py, 84, 8.0)
+    if not HW:
+        comment(i + "-lbl", name.upper(), 332, py, 84, 8.0)
     control(i, "live.tab", name, name, msg,
             {"parameter_type": 2, "parameter_enum": items, "parameter_mmax": len(items) - 1,
              "parameter_initial": [init]},
@@ -228,8 +286,10 @@ tab("comp", "Drive Cal", ["Peak", "Unity"], 1, 70, "comp",
 tab("mode", "Mode", ["Filter", "Drive"], 0, 104, "drvonly", "Drive = filter bypassed, drive stage only.")
 
 patch = {"patcher": {"fileversion": 1, "appversion": APP, "classnamespace": "box",
-                     "rect": [60, 60, 1200, 520], "openinpresentation": 1, "devicewidth": 424.0,
-                     "description": f"Tubby Filter {VERSION} — stepped dub high-pass with console drive",
+                     "rect": [60, 60, 1200, 520], "openinpresentation": 1,
+                     "devicewidth": float(SPEC["W"]) if HW else 424.0,
+                     "description": f"Tubby Filter {VERSION} — stepped dub high-pass with console drive"
+                                    + (" (hardware panel)" if HW else ""),
                      "boxes": boxes, "lines": lines}}
 if FLAVOUR == "v22":
     # top-level parameter registry, in the format Max itself writes (compared against
@@ -243,6 +303,13 @@ if FLAVOUR == "v22":
     reg["inherited_shortname"] = 1
     patch["patcher"]["parameters"] = reg
     patch["patcher"]["latency"] = 0
+if HW:
+    pics = sorted({b["box"]["pic"] for b in boxes if b["box"].get("maxclass") == "fpic"})
+    patch["patcher"]["dependency_cache"] = [{"name": n, "type": "PNG", "implicit": 1} for n in pics] + \
+        [{"name": n.replace(".png", "@2x.png"), "type": "PNG", "implicit": 1} for n in pics]
+    missing = [n for n in pics if not os.path.exists(os.path.join(OUT, n))]
+    if missing:
+        print("WARNING: panel images missing next to the device (run src/render_panel.py):", missing)
 js = json.dumps(patch, indent=1)
 open(os.path.join(OUT, "Tubby Filter.maxpat"), "w").write(js)
 body = js.encode() + b"\x00"
@@ -253,6 +320,7 @@ open(os.path.join(OUT, "Tubby Filter.amxd"), "wb").write(amxd)
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 manifest = {"version": VERSION,
+            **({"panel": "hardware replica (src/panel_spec.py, src/hwpanel.py)"} if HW else {}),
             (os.path.relpath(CANDIDATE, ROOT) if CANDIDATE else "src/tubby_filter.genexpr"): sha(code.encode()),
             "device/Tubby Filter.maxpat": sha(js.encode()),
             "device/Tubby Filter.amxd": sha(amxd)}

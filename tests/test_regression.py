@@ -365,7 +365,9 @@ def test_amxd_container_and_embedded_source():
 
 def test_ui_parameters_cover_dsp_and_keep_v2_names():
     patch = json.load(open(os.path.join(DEV, "Tubby Filter.maxpat")))["patcher"]
-    msgs = {b["box"]["text"].split()[1] for b in patch["boxes"] if b["box"].get("text", "").startswith("prepend ")}
+    # "-off" boxes (prepend offset 0) move the hardware panel's images, not DSP parameters
+    msgs = {b["box"]["text"].split()[1] for b in patch["boxes"]
+            if b["box"].get("text", "").startswith("prepend ") and not b["box"]["id"].endswith("-off")}
     params = set(compile_genexpr(open(SRC).read(), check_order=(TARGET != "v2.1")).params)
     assert msgs == params
     longnames = {b["box"]["saved_attribute_attributes"]["valueof"]["parameter_longname"]

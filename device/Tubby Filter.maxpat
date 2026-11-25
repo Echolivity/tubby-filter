@@ -16,8 +16,8 @@
    520
   ],
   "openinpresentation": 1,
-  "devicewidth": 424.0,
-  "description": "Tubby Filter 2.2.0-rc5 \u2014 stepped dub high-pass with console drive",
+  "devicewidth": 560.0,
+  "description": "Tubby Filter 2.2.0-rc5 \u2014 stepped dub high-pass with console drive (hardware panel)",
   "boxes": [
    {
     "box": {
@@ -37,7 +37,7 @@
      "presentation_rect": [
       0,
       0,
-      424,
+      560,
       169
      ],
      "patching_rect": [
@@ -50,42 +50,12 @@
    },
    {
     "box": {
-     "id": "title",
+     "id": "nopics",
      "maxclass": "live.comment",
-     "text": "TUBBY FILTER",
+     "text": "Panel images not found: keep the tubby_*.png files next to the .amxd, or open the device in Max and Freeze it.",
      "numinlets": 1,
      "numoutlets": 0,
-     "fontsize": 10.5,
-     "textcolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
-     ],
-     "fontface": 1,
-     "presentation": 1,
-     "presentation_rect": [
-      8,
-      4,
-      120,
-      14
-     ],
-     "patching_rect": [
-      700,
-      62,
-      120,
-      18
-     ]
-    }
-   },
-   {
-    "box": {
-     "id": "sub",
-     "maxclass": "live.comment",
-     "text": "stepped hi-pass \u00b7 console drive \u00b7 v2.2",
-     "numinlets": 1,
-     "numoutlets": 0,
-     "fontsize": 8.0,
+     "fontsize": 9.0,
      "textcolor": [
       0.93,
       0.89,
@@ -95,17 +65,42 @@
      "fontface": 0,
      "presentation": 1,
      "presentation_rect": [
-      8,
-      152,
-      220,
+      12,
+      60,
+      400,
       14
      ],
      "patching_rect": [
       700,
-      64,
-      220,
+      62,
+      400,
       18
-     ]
+     ],
+     "background": 1
+    }
+   },
+   {
+    "box": {
+     "id": "faceplate",
+     "maxclass": "fpic",
+     "pic": "tubby_faceplate.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      0,
+      0,
+      560,
+      169
+     ],
+     "patching_rect": [
+      1200,
+      10,
+      560,
+      169
+     ],
+     "background": 1
     }
    },
    {
@@ -358,6 +353,65 @@
    },
    {
     "box": {
+     "id": "step-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_rotary_step.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      50,
+      64,
+      64,
+      64
+     ],
+     "patching_rect": [
+      1200,
+      224,
+      64,
+      64
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "step-frm",
+     "maxclass": "newobj",
+     "text": "expr -int(max(0, min(11, $f1)) + 0.5) * 64",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      427,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "step-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      460,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
      "id": "step",
      "maxclass": "live.dial",
      "numinlets": 1,
@@ -369,16 +423,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      10,
-      24,
-      96,
-      118
+      50,
+      64,
+      64,
+      64
      ],
      "patching_rect": [
       30,
       60,
-      96,
-      118
+      64,
+      64
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -397,25 +451,51 @@
        "parameter_modmode": 3
       }
      },
+     "shownumber": 0,
+     "showname": 0,
+     "triangle": 0,
      "activedialcolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
-     ],
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "dialcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "shownumber": 0,
+     "activeneedlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "needlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tricolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
      "varname": "Tubby Filter"
     }
    },
@@ -439,6 +519,65 @@
    },
    {
     "box": {
+     "id": "stepr-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_rotary_stepr.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      162,
+      48,
+      36,
+      36
+     ],
+     "patching_rect": [
+      1200,
+      239,
+      36,
+      36
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "stepr-frm",
+     "maxclass": "newobj",
+     "text": "expr -int(max(0, min(11, $f1)) + 0.5) * 36",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      442,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "stepr-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      475,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
      "id": "stepr",
      "maxclass": "live.dial",
      "numinlets": 1,
@@ -450,16 +589,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      110,
-      44,
-      52,
-      62
+      162,
+      48,
+      36,
+      36
      ],
      "patching_rect": [
       142,
       60,
-      52,
-      62
+      36,
+      36
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -478,25 +617,51 @@
        "parameter_modmode": 3
       }
      },
+     "shownumber": 0,
+     "showname": 0,
+     "triangle": 0,
      "activedialcolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
-     ],
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "dialcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "shownumber": 0,
+     "activeneedlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "needlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tricolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
      "varname": "Filter R"
     }
    },
@@ -526,7 +691,7 @@
      "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      506,
+      524,
       120,
       110,
       22
@@ -544,7 +709,7 @@
      "numinlets": 1,
      "numoutlets": 13,
      "patching_rect": [
-      506,
+      524,
       150,
       200,
       22
@@ -573,7 +738,7 @@
      "text": "FLAT",
      "numinlets": 1,
      "numoutlets": 0,
-     "fontsize": 10.5,
+     "fontsize": 8.5,
      "textcolor": [
       0.93,
       0.89,
@@ -583,17 +748,18 @@
      "textjustification": 1,
      "presentation": 1,
      "presentation_rect": [
-      10,
-      126,
-      96,
-      16
+      72,
+      147,
+      44,
+      12
      ],
      "patching_rect": [
-      506,
+      524,
       240,
       60,
       20
-     ]
+     ],
+     "fontname": "Arial Bold"
     }
    },
    {
@@ -607,7 +773,7 @@
       ""
      ],
      "patching_rect": [
-      506,
+      524,
       190,
       44,
       22
@@ -625,7 +791,7 @@
       ""
      ],
      "patching_rect": [
-      552,
+      570,
       190,
       44,
       22
@@ -643,7 +809,7 @@
       ""
      ],
      "patching_rect": [
-      598,
+      616,
       190,
       44,
       22
@@ -661,7 +827,7 @@
       ""
      ],
      "patching_rect": [
-      644,
+      662,
       190,
       44,
       22
@@ -679,7 +845,7 @@
       ""
      ],
      "patching_rect": [
-      690,
+      708,
       190,
       44,
       22
@@ -697,7 +863,7 @@
       ""
      ],
      "patching_rect": [
-      736,
+      754,
       190,
       44,
       22
@@ -715,7 +881,7 @@
       ""
      ],
      "patching_rect": [
-      782,
+      800,
       190,
       44,
       22
@@ -733,7 +899,7 @@
       ""
      ],
      "patching_rect": [
-      828,
+      846,
       190,
       44,
       22
@@ -751,7 +917,7 @@
       ""
      ],
      "patching_rect": [
-      874,
+      892,
       190,
       44,
       22
@@ -769,7 +935,7 @@
       ""
      ],
      "patching_rect": [
-      920,
+      938,
       190,
       44,
       22
@@ -787,7 +953,7 @@
       ""
      ],
      "patching_rect": [
-      966,
+      984,
       190,
       44,
       22
@@ -805,7 +971,7 @@
       ""
      ],
      "patching_rect": [
-      1012,
+      1030,
       190,
       44,
       22
@@ -820,7 +986,7 @@
      "numinlets": 1,
      "numoutlets": 1,
      "patching_rect": [
-      551,
+      569,
       120,
       110,
       22
@@ -838,7 +1004,7 @@
      "numinlets": 1,
      "numoutlets": 13,
      "patching_rect": [
-      551,
+      569,
       150,
       200,
       22
@@ -877,17 +1043,18 @@
      "textjustification": 1,
      "presentation": 1,
      "presentation_rect": [
-      106,
+      158,
       92,
-      60,
-      14
+      44,
+      12
      ],
      "patching_rect": [
-      551,
+      569,
       240,
       60,
       20
-     ]
+     ],
+     "fontname": "Arial Bold"
     }
    },
    {
@@ -901,7 +1068,7 @@
       ""
      ],
      "patching_rect": [
-      551,
+      569,
       190,
       44,
       22
@@ -919,7 +1086,7 @@
       ""
      ],
      "patching_rect": [
-      597,
+      615,
       190,
       44,
       22
@@ -937,7 +1104,7 @@
       ""
      ],
      "patching_rect": [
-      643,
+      661,
       190,
       44,
       22
@@ -955,7 +1122,7 @@
       ""
      ],
      "patching_rect": [
-      689,
+      707,
       190,
       44,
       22
@@ -973,7 +1140,7 @@
       ""
      ],
      "patching_rect": [
-      735,
+      753,
       190,
       44,
       22
@@ -991,7 +1158,7 @@
       ""
      ],
      "patching_rect": [
-      781,
+      799,
       190,
       44,
       22
@@ -1009,7 +1176,7 @@
       ""
      ],
      "patching_rect": [
-      827,
+      845,
       190,
       44,
       22
@@ -1027,7 +1194,7 @@
       ""
      ],
      "patching_rect": [
-      873,
+      891,
       190,
       44,
       22
@@ -1045,7 +1212,7 @@
       ""
      ],
      "patching_rect": [
-      919,
+      937,
       190,
       44,
       22
@@ -1063,7 +1230,7 @@
       ""
      ],
      "patching_rect": [
-      965,
+      983,
       190,
       44,
       22
@@ -1081,7 +1248,7 @@
       ""
      ],
      "patching_rect": [
-      1011,
+      1029,
       190,
       44,
       22
@@ -1099,10 +1266,69 @@
       ""
      ],
      "patching_rect": [
-      1057,
+      1075,
       190,
       44,
       22
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "reso-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_knob_mid.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      222,
+      33,
+      46,
+      46
+     ],
+     "patching_rect": [
+      1200,
+      344,
+      46,
+      46
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "reso-frm",
+     "maxclass": "newobj",
+     "text": "expr -int(pow(max(0., min(1., ($f1 - 0.5) / 7.5)), 0.5) * 100. + 0.5) * 46",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      547,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "reso-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      580,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
      ]
     }
    },
@@ -1119,16 +1345,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      170,
-      6,
-      48,
-      50
+      222,
+      33,
+      46,
+      46
      ],
      "patching_rect": [
       254,
       60,
-      48,
-      50
+      46,
+      46
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -1148,23 +1374,50 @@
        "parameter_modmode": 3
       }
      },
+     "showname": 0,
+     "shownumber": 0,
+     "triangle": 0,
      "activedialcolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
-     ],
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "dialcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activeneedlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "needlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tricolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "varname": "Reso"
     }
@@ -1189,6 +1442,65 @@
    },
    {
     "box": {
+     "id": "drive-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_knob_mid.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      282,
+      33,
+      46,
+      46
+     ],
+     "patching_rect": [
+      1200,
+      359,
+      46,
+      46
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "drive-frm",
+     "maxclass": "newobj",
+     "text": "expr -int(max(0., min(1., ($f1 - 0.0) / 100.0)) * 100. + 0.5) * 46",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      562,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "drive-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      595,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
      "id": "drive",
      "maxclass": "live.dial",
      "numinlets": 1,
@@ -1200,16 +1512,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      222,
-      6,
-      48,
-      50
+      282,
+      33,
+      46,
+      46
      ],
      "patching_rect": [
       366,
       60,
-      48,
-      50
+      46,
+      46
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -1228,23 +1540,50 @@
        "parameter_modmode": 3
       }
      },
+     "showname": 0,
+     "shownumber": 0,
+     "triangle": 0,
      "activedialcolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
-     ],
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "dialcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activeneedlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "needlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tricolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "varname": "Drive"
     }
@@ -1269,6 +1608,65 @@
    },
    {
     "box": {
+     "id": "outlvl-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_knob_mid.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      342,
+      33,
+      46,
+      46
+     ],
+     "patching_rect": [
+      1200,
+      374,
+      46,
+      46
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "outlvl-frm",
+     "maxclass": "newobj",
+     "text": "expr -int(max(0., min(1., ($f1 - -24.0) / 36.0)) * 100. + 0.5) * 46",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      577,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "outlvl-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      610,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
      "id": "outlvl",
      "maxclass": "live.dial",
      "numinlets": 1,
@@ -1280,16 +1678,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      274,
-      6,
-      48,
-      50
+      342,
+      33,
+      46,
+      46
      ],
      "patching_rect": [
       478,
       60,
-      48,
-      50
+      46,
+      46
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -1308,23 +1706,50 @@
        "parameter_modmode": 3
       }
      },
+     "showname": 0,
+     "shownumber": 0,
+     "triangle": 0,
      "activedialcolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
-     ],
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "dialcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activeneedlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "needlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tricolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "varname": "Output"
     }
@@ -1349,6 +1774,65 @@
    },
    {
     "box": {
+     "id": "glide-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_knob_mid.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      222,
+      109,
+      46,
+      46
+     ],
+     "patching_rect": [
+      1200,
+      389,
+      46,
+      46
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "glide-frm",
+     "maxclass": "newobj",
+     "text": "expr -int(pow(max(0., min(1., ($f1 - 0.0) / 2000.0)), 0.3333333333333333) * 100. + 0.5) * 46",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      592,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "glide-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      625,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
      "id": "glide",
      "maxclass": "live.dial",
      "numinlets": 1,
@@ -1360,16 +1844,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      170,
-      72,
-      48,
-      50
+      222,
+      109,
+      46,
+      46
      ],
      "patching_rect": [
       590,
       60,
-      48,
-      50
+      46,
+      46
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -1389,23 +1873,50 @@
        "parameter_modmode": 3
       }
      },
+     "showname": 0,
+     "shownumber": 0,
+     "triangle": 0,
      "activedialcolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
-     ],
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "dialcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activeneedlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "needlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tricolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "varname": "Glide"
     }
@@ -1430,6 +1941,65 @@
    },
    {
     "box": {
+     "id": "click-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_knob_mid.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      282,
+      109,
+      46,
+      46
+     ],
+     "patching_rect": [
+      1200,
+      404,
+      46,
+      46
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "click-frm",
+     "maxclass": "newobj",
+     "text": "expr -int(max(0., min(1., ($f1 - 0.0) / 100.0)) * 100. + 0.5) * 46",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      607,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "click-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      640,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
      "id": "click",
      "maxclass": "live.dial",
      "numinlets": 1,
@@ -1441,16 +2011,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      222,
-      72,
-      48,
-      50
+      282,
+      109,
+      46,
+      46
      ],
      "patching_rect": [
       702,
       60,
-      48,
-      50
+      46,
+      46
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -1469,23 +2039,50 @@
        "parameter_modmode": 3
       }
      },
+     "showname": 0,
+     "shownumber": 0,
+     "triangle": 0,
      "activedialcolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
-     ],
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "dialcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activeneedlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "needlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tricolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "varname": "Click"
     }
@@ -1510,6 +2107,65 @@
    },
    {
     "box": {
+     "id": "blend-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_knob_mid.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      342,
+      109,
+      46,
+      46
+     ],
+     "patching_rect": [
+      1200,
+      419,
+      46,
+      46
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "blend-frm",
+     "maxclass": "newobj",
+     "text": "expr -int(max(0., min(1., ($f1 - 0.0) / 100.0)) * 100. + 0.5) * 46",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      622,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "blend-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      655,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
      "id": "blend",
      "maxclass": "live.dial",
      "numinlets": 1,
@@ -1521,16 +2177,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      274,
-      72,
-      48,
-      50
+      342,
+      109,
+      46,
+      46
      ],
      "patching_rect": [
       814,
       60,
-      48,
-      50
+      46,
+      46
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -1549,23 +2205,50 @@
        "parameter_modmode": 3
       }
      },
+     "showname": 0,
+     "shownumber": 0,
+     "triangle": 0,
      "activedialcolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
-     ],
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "dialcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activeneedlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "needlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tricolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "varname": "Mix"
     }
@@ -1590,6 +2273,65 @@
    },
    {
     "box": {
+     "id": "motion-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_knob_trim.png",
+     "autofit": 0,
+     "numinlets": 1,
+     "numoutlets": 0,
+     "presentation": 1,
+     "presentation_rect": [
+      165,
+      125,
+      30,
+      30
+     ],
+     "patching_rect": [
+      1200,
+      434,
+      30,
+      30
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "motion-frm",
+     "maxclass": "newobj",
+     "text": "expr -int(max(0., min(1., ($f1 - 0.0) / 100.0)) * 100. + 0.5) * 30",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      637,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "motion-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      670,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
      "id": "motion",
      "maxclass": "live.dial",
      "numinlets": 1,
@@ -1601,16 +2343,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      112,
-      108,
-      48,
-      42
+      165,
+      125,
+      30,
+      30
      ],
      "patching_rect": [
       926,
       60,
-      48,
-      42
+      30,
+      30
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -1629,23 +2371,50 @@
        "parameter_modmode": 3
       }
      },
+     "showname": 0,
+     "shownumber": 0,
+     "triangle": 0,
      "activedialcolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
-     ],
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "dialcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activeneedlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "needlecolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tricolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "varname": "Motion"
     }
@@ -1670,31 +2439,60 @@
    },
    {
     "box": {
-     "id": "slope-lbl",
-     "maxclass": "live.comment",
-     "text": "SLOPE",
+     "id": "slope-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_toggle2.png",
+     "autofit": 0,
      "numinlets": 1,
      "numoutlets": 0,
-     "fontsize": 8.0,
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
-     ],
-     "fontface": 0,
      "presentation": 1,
      "presentation_rect": [
-      332,
-      2,
-      84,
-      14
+      417,
+      40,
+      22,
+      36
      ],
      "patching_rect": [
-      700,
-      172,
-      84,
-      18
+      1200,
+      449,
+      22,
+      36
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "slope-frm",
+     "maxclass": "newobj",
+     "text": "expr -int($f1 + 0.5) * 36",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      652,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "slope-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      685,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
      ]
     }
    },
@@ -1712,16 +2510,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      332,
-      14,
-      84,
-      16
+      417,
+      40,
+      22,
+      36
      ],
      "patching_rect": [
       1038,
       60,
-      84,
-      16
+      22,
+      36
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -1741,31 +2539,69 @@
        "parameter_info": "12 or 18 dB/octave."
       }
      },
+     "fontsize": 8.5,
+     "bgcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bgoncolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activebgcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
      "activebgoncolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textoncolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activetextcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "activetextoncolor": [
-      0.1,
-      0.1,
-      0.1,
-      1
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "bgcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+     "bordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "fontsize": 8.5,
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "num_lines_patching": 2,
+     "num_lines_presentation": 2,
      "varname": "Slope"
     }
    },
@@ -1789,31 +2625,60 @@
    },
    {
     "box": {
-     "id": "stereo-lbl",
-     "maxclass": "live.comment",
-     "text": "STEREO",
+     "id": "stereo-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_toggle3.png",
+     "autofit": 0,
      "numinlets": 1,
      "numoutlets": 0,
-     "fontsize": 8.0,
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
-     ],
-     "fontface": 0,
      "presentation": 1,
      "presentation_rect": [
-      332,
-      36,
-      84,
-      14
+      489,
+      40,
+      22,
+      36
      ],
      "patching_rect": [
+      1200,
+      464,
+      22,
+      36
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "stereo-frm",
+     "maxclass": "newobj",
+     "text": "expr -int($f1 + 0.5) * 36",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      667,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "stereo-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
       700,
-      178,
-      84,
-      18
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
      ]
     }
    },
@@ -1831,16 +2696,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      332,
-      48,
-      84,
-      16
+      489,
+      40,
+      22,
+      36
      ],
      "patching_rect": [
       1150,
       60,
-      84,
-      16
+      22,
+      36
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -1861,31 +2726,69 @@
        "parameter_info": "Link: one setting, identical L/R. Dual: Filter R sets the right side. Mono: sums L+R first."
       }
      },
+     "fontsize": 8.5,
+     "bgcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bgoncolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activebgcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
      "activebgoncolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textoncolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activetextcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "activetextoncolor": [
-      0.1,
-      0.1,
-      0.1,
-      1
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "bgcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+     "bordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "fontsize": 8.5,
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "num_lines_patching": 3,
+     "num_lines_presentation": 3,
      "varname": "Stereo"
     }
    },
@@ -1909,31 +2812,60 @@
    },
    {
     "box": {
-     "id": "comp-lbl",
-     "maxclass": "live.comment",
-     "text": "DRIVE CAL",
+     "id": "comp-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_toggle2.png",
+     "autofit": 0,
      "numinlets": 1,
      "numoutlets": 0,
-     "fontsize": 8.0,
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
-     ],
-     "fontface": 0,
      "presentation": 1,
      "presentation_rect": [
-      332,
-      70,
-      84,
-      14
+      417,
+      114,
+      22,
+      36
      ],
      "patching_rect": [
-      700,
-      184,
-      84,
-      18
+      1200,
+      479,
+      22,
+      36
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "comp-frm",
+     "maxclass": "newobj",
+     "text": "expr -int($f1 + 0.5) * 36",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      682,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "comp-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      715,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
      ]
     }
    },
@@ -1951,16 +2883,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      332,
-      82,
-      84,
-      16
+      417,
+      114,
+      22,
+      36
      ],
      "patching_rect": [
       1262,
       60,
-      84,
-      16
+      22,
+      36
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -1980,31 +2912,69 @@
        "parameter_info": "Unity: quiet signals keep their level at any drive. Peak: full-scale stays full-scale, quiet material comes up."
       }
      },
+     "fontsize": 8.5,
+     "bgcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bgoncolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activebgcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
      "activebgoncolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textoncolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activetextcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "activetextoncolor": [
-      0.1,
-      0.1,
-      0.1,
-      1
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "bgcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+     "bordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "fontsize": 8.5,
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "num_lines_patching": 2,
+     "num_lines_presentation": 2,
      "varname": "Drive Cal"
     }
    },
@@ -2028,31 +2998,60 @@
    },
    {
     "box": {
-     "id": "mode-lbl",
-     "maxclass": "live.comment",
-     "text": "MODE",
+     "id": "mode-pic",
+     "maxclass": "fpic",
+     "pic": "tubby_toggle2.png",
+     "autofit": 0,
      "numinlets": 1,
      "numoutlets": 0,
-     "fontsize": 8.0,
-     "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
-     ],
-     "fontface": 0,
      "presentation": 1,
      "presentation_rect": [
-      332,
-      104,
-      84,
-      14
+      489,
+      114,
+      22,
+      36
      ],
      "patching_rect": [
-      700,
-      190,
-      84,
-      18
+      1200,
+      494,
+      22,
+      36
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "mode-frm",
+     "maxclass": "newobj",
+     "text": "expr -int($f1 + 0.5) * 36",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      697,
+      260,
+      22
+     ],
+     "outlettype": [
+      ""
+     ]
+    }
+   },
+   {
+    "box": {
+     "id": "mode-off",
+     "maxclass": "newobj",
+     "text": "prepend offset 0",
+     "numinlets": 1,
+     "numoutlets": 1,
+     "patching_rect": [
+      1200,
+      730,
+      110,
+      22
+     ],
+     "outlettype": [
+      ""
      ]
     }
    },
@@ -2070,16 +3069,16 @@
      "parameter_enable": 1,
      "presentation": 1,
      "presentation_rect": [
-      332,
-      116,
-      84,
-      16
+      489,
+      114,
+      22,
+      36
      ],
      "patching_rect": [
       1374,
       60,
-      84,
-      16
+      22,
+      36
      ],
      "saved_attribute_attributes": {
       "valueof": {
@@ -2099,31 +3098,69 @@
        "parameter_info": "Drive = filter bypassed, drive stage only."
       }
      },
+     "fontsize": 8.5,
+     "bgcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bgoncolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activebgcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
      "activebgoncolor": [
-      0.96,
-      0.63,
-      0.2,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "textcolor": [
-      0.93,
-      0.89,
-      0.78,
-      1.0
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "textoncolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "activetextcolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
      "activetextoncolor": [
-      0.1,
-      0.1,
-      0.1,
-      1
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "bgcolor": [
-      0.08,
-      0.1,
-      0.09,
-      1.0
+     "bordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
      ],
-     "fontsize": 8.5,
+     "focusbordercolor": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "num_lines_patching": 2,
+     "num_lines_presentation": 2,
      "varname": "Mode"
     }
    },
@@ -2226,6 +3263,42 @@
       0
      ],
      "destination": [
+      "step-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "step-frm",
+      0
+     ],
+     "destination": [
+      "step-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "step-off",
+      0
+     ],
+     "destination": [
+      "step-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "step",
+      0
+     ],
+     "destination": [
       "step-p",
       0
      ]
@@ -2251,6 +3324,42 @@
      ],
      "destination": [
       "step",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "stepr",
+      0
+     ],
+     "destination": [
+      "stepr-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "stepr-frm",
+      0
+     ],
+     "destination": [
+      "stepr-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "stepr-off",
+      0
+     ],
+     "destination": [
+      "stepr-pic",
       0
      ]
     }
@@ -2922,6 +4031,42 @@
       0
      ],
      "destination": [
+      "reso-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "reso-frm",
+      0
+     ],
+     "destination": [
+      "reso-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "reso-off",
+      0
+     ],
+     "destination": [
+      "reso-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "reso",
+      0
+     ],
+     "destination": [
       "reso-p",
       0
      ]
@@ -2958,6 +4103,42 @@
       0
      ],
      "destination": [
+      "drive-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "drive-frm",
+      0
+     ],
+     "destination": [
+      "drive-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "drive-off",
+      0
+     ],
+     "destination": [
+      "drive-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "drive",
+      0
+     ],
+     "destination": [
       "drive-p",
       0
      ]
@@ -2994,6 +4175,42 @@
       0
      ],
      "destination": [
+      "outlvl-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "outlvl-frm",
+      0
+     ],
+     "destination": [
+      "outlvl-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "outlvl-off",
+      0
+     ],
+     "destination": [
+      "outlvl-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "outlvl",
+      0
+     ],
+     "destination": [
       "outlvl-p",
       0
      ]
@@ -3030,6 +4247,42 @@
       0
      ],
      "destination": [
+      "glide-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "glide-frm",
+      0
+     ],
+     "destination": [
+      "glide-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "glide-off",
+      0
+     ],
+     "destination": [
+      "glide-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "glide",
+      0
+     ],
+     "destination": [
       "glide-p",
       0
      ]
@@ -3066,6 +4319,42 @@
       0
      ],
      "destination": [
+      "click-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "click-frm",
+      0
+     ],
+     "destination": [
+      "click-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "click-off",
+      0
+     ],
+     "destination": [
+      "click-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "click",
+      0
+     ],
+     "destination": [
       "click-p",
       0
      ]
@@ -3102,6 +4391,42 @@
       0
      ],
      "destination": [
+      "blend-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "blend-frm",
+      0
+     ],
+     "destination": [
+      "blend-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "blend-off",
+      0
+     ],
+     "destination": [
+      "blend-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "blend",
+      0
+     ],
+     "destination": [
       "blend-p",
       0
      ]
@@ -3138,6 +4463,42 @@
       0
      ],
      "destination": [
+      "motion-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "motion-frm",
+      0
+     ],
+     "destination": [
+      "motion-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "motion-off",
+      0
+     ],
+     "destination": [
+      "motion-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "motion",
+      0
+     ],
+     "destination": [
       "motion-p",
       0
      ]
@@ -3174,6 +4535,42 @@
       0
      ],
      "destination": [
+      "slope-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "slope-frm",
+      0
+     ],
+     "destination": [
+      "slope-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "slope-off",
+      0
+     ],
+     "destination": [
+      "slope-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "slope",
+      0
+     ],
+     "destination": [
       "slope-p",
       0
      ]
@@ -3210,6 +4607,42 @@
       0
      ],
      "destination": [
+      "stereo-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "stereo-frm",
+      0
+     ],
+     "destination": [
+      "stereo-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "stereo-off",
+      0
+     ],
+     "destination": [
+      "stereo-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "stereo",
+      0
+     ],
+     "destination": [
       "stereo-p",
       0
      ]
@@ -3246,6 +4679,42 @@
       0
      ],
      "destination": [
+      "comp-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "comp-frm",
+      0
+     ],
+     "destination": [
+      "comp-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "comp-off",
+      0
+     ],
+     "destination": [
+      "comp-pic",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "comp",
+      0
+     ],
+     "destination": [
       "comp-p",
       0
      ]
@@ -3271,6 +4740,42 @@
      ],
      "destination": [
       "comp",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "mode",
+      0
+     ],
+     "destination": [
+      "mode-frm",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "mode-frm",
+      0
+     ],
+     "destination": [
+      "mode-off",
+      0
+     ]
+    }
+   },
+   {
+    "patchline": {
+     "source": [
+      "mode-off",
+      0
+     ],
+     "destination": [
+      "mode-pic",
       0
      ]
     }
@@ -3410,6 +4915,78 @@
    },
    "inherited_shortname": 1
   },
-  "latency": 0
+  "latency": 0,
+  "dependency_cache": [
+   {
+    "name": "tubby_faceplate.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_knob_mid.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_knob_trim.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_rotary_step.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_rotary_stepr.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_toggle2.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_toggle3.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_faceplate@2x.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_knob_mid@2x.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_knob_trim@2x.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_rotary_step@2x.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_rotary_stepr@2x.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_toggle2@2x.png",
+    "type": "PNG",
+    "implicit": 1
+   },
+   {
+    "name": "tubby_toggle3@2x.png",
+    "type": "PNG",
+    "implicit": 1
+   }
+  ]
  }
 }
