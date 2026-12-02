@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "assets/**"
+      - "legacy/v2/docs/img/**"
+      - "reports/v22/img/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -32,10 +35,18 @@ jobs:
         with:
           enablement: true
 
+      - name: Assemble complete site
+        run: |
+          mkdir -p _site/assets _site/legacy/v2/docs/img _site/reports/v22/img
+          cp -R docs/. _site/
+          cp assets/echolivity-tools-mark.svg assets/tubby-filter-banner.svg assets/tubby-signal-flow.svg _site/assets/
+          cp legacy/v2/docs/img/layout_preview.png _site/legacy/v2/docs/img/
+          cp reports/v22/img/frequency_response.png _site/reports/v22/img/
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
