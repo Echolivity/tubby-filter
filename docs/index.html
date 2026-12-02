@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101713">
+<meta name="description" content="Tubby Filter by Echolivity — a stepped dub high-pass with console drive for Ableton Live.">
+<title>Tubby Filter — Echolivity</title>
+<style>
+:root{color-scheme:dark;--bg:#101713;--panel:#18231d;--panel2:#202d25;--ink:#f3eddd;--muted:#a8b2a3;--line:#344438;--gold:#e7b85e;--mint:#9ac7a2;--red:#d47b5e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--gold);text-decoration:none}a:hover{color:#ffe0a0}img{max-width:100%;display:block}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#101713eF}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.12em;font-size:12px}.brand img{width:34px;height:34px}.navlinks{display:flex;gap:24px;font-size:13px;color:var(--muted)}
+.hero{padding:78px 0 64px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #344438;border-radius:50%;right:-140px;top:-210px;box-shadow:0 0 0 38px #18231d55,0 0 0 90px #18231d33;pointer-events:none}
+.kicker,.eyebrow{font:11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}h1{font-size:clamp(54px,9vw,104px);line-height:.92;letter-spacing:-.075em;margin:20px 0 22px;max-width:760px}h1 span{color:var(--gold)}.lead{font-size:clamp(18px,2.2vw,22px);color:#c4cdbf;max-width:650px;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:4px;font-weight:750;font-size:13px;border:1px solid var(--gold);background:var(--gold);color:#1b2118}.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}.btn:hover{transform:translateY(-1px);color:#1b2118}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.tag{border:1px solid var(--line);padding:5px 9px;border-radius:3px;color:var(--muted);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.hero-art{margin-top:56px;border:1px solid var(--line);background:#0c120f;border-radius:8px;padding:16px;position:relative;z-index:1}.hero-art img{width:100%;max-height:260px;object-fit:contain}
+section{padding:76px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}h2{font-size:clamp(32px,5vw,52px);letter-spacing:-.055em;line-height:1.05;margin:10px 0 0}.section-head p{max-width:420px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:5px;min-height:175px}.num{font:11px var(--mono);color:var(--gold)}.feature h3{font-size:19px;margin:16px 0 6px}.feature p{color:var(--muted);font-size:14px;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}.visual{background:#0c120f;border:1px solid var(--line);padding:16px;border-radius:6px}.visual img{width:100%;height:auto}.copy p{color:var(--muted)}.steps{counter-reset:step;list-style:none;padding:0;margin:24px 0}.steps li{counter-increment:step;border-top:1px solid var(--line);padding:13px 0 13px 42px;position:relative;color:#c8d0c4}.steps li:before{content:"0" counter(step);position:absolute;left:0;color:var(--gold);font:12px var(--mono)}
+.controls{width:100%;border-collapse:collapse;font-size:13px}.controls th,.controls td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.controls th{font:10px var(--mono);letter-spacing:.12em;color:var(--mint);text-transform:uppercase}.controls td{color:#c5cec1}.controls td:first-child{color:var(--ink);font-weight:700}
+.notice{border-left:3px solid var(--gold);background:var(--panel);padding:18px 20px;color:#cbd3c6;font-size:14px;margin-top:24px}.footer{padding:32px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer strong{color:var(--ink);letter-spacing:.14em}
+@media(max-width:760px){.navlinks{display:none}.hero{padding:58px 0 48px}.hero-art{margin-top:38px}.section-head{display:block}.section-head p{margin-top:16px}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr}section{padding:56px 0}.controls{font-size:11px}.controls th,.controls td{padding:9px 6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#"><img src="../assets/echolivity-tools-mark.svg" alt=""> ECHOLIVITY TOOLS</a><nav class="navlinks"><a href="#sound">Character</a><a href="#controls">Controls</a><a href="#install">Install</a><a href="#validation">Validation</a></nav></div></header>
+<main>
+<div class="wrap hero">
+<div class="kicker">A dub tool for Ableton Live · build 2.2.0-rc5</div>
+<h1>Make room.<br><span>Make space.</span></h1>
+<p class="lead">A stepped high-pass with console drive, switch character and movement-sensitive resonance. Built for hands-on dub mixing — not another surgical EQ.</p>
+<div class="actions"><a class="btn" href="https://github.com/Echolivity/tubby-filter">Explore the project ↗</a><a class="btn secondary" href="#install">Installation guide ↓</a></div>
+<div class="meta"><span class="tag">Max for Live</span><span class="tag">Ableton Live 12</span><span class="tag">12 cutoff steps</span><span class="tag">GPL-3.0</span></div>
+<div class="hero-art"><img src="../assets/tubby-filter-banner.svg" alt="Tubby Filter visual identity"></div>
+</div>
+<section id="sound"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">01 / The character</div><h2>Filter like an instrument.</h2></div><p>Reach for a frequency, ride the transition, and let the desk-inspired character become part of the performance.</p></div>
+<div class="grid">
+<article class="feature"><div class="num">01 — SWITCHED FILTER</div><h3>12 deliberate positions</h3><p>From FLAT through 70 Hz to 10 kHz. A stepped vocabulary that invites decisive moves.</p></article>
+<article class="feature"><div class="num">02 — CONSOLE DRIVE</div><h3>Push into colour</h3><p>Drive from clean to +18 dB, with Peak or Unity calibration and a dedicated Drive mode.</p></article>
+<article class="feature"><div class="num">03 — MOVEMENT</div><h3>Make the cutoff breathe</h3><p>Glide, switch transients and Motion add feel to automation without changing the cutoff path.</p></article>
+</div>
+</div></section>
+<section><div class="wrap split">
+<div class="copy"><div class="eyebrow">02 / Signal path</div><h2>Simple moves.<br>Useful depth.</h2><p>Link, Dual or Mono stereo behaviour. Choose 12 or 18 dB slopes, blend dry and wet, and map the filter to Live's LFO for stepped rhythmic motion.</p><p>The device is a character model — not a circuit clone or an emulation of any specific hardware unit.</p><a href="../assets/tubby-signal-flow.svg">View signal-flow diagram ↗</a></div>
+<div class="visual"><img src="../assets/tubby-signal-flow.svg" alt="Tubby Filter signal flow diagram"></div>
+</div></section>
+<section id="controls"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">03 / At your fingertips</div><h2>Built for the move.</h2></div><p>The core controls stay immediate. The deeper behaviour is there when you want to shape it.</p></div>
+<div class="split"><div><table class="controls"><thead><tr><th>Control</th><th>Range</th></tr></thead><tbody>
+<tr><td>Filter</td><td>FLAT · 70 Hz–10 kHz</td></tr><tr><td>Reso</td><td>Q 0.5–8</td></tr><tr><td>Drive</td><td>0–100% · up to +18 dB</td></tr><tr><td>Glide</td><td>0–2000 ms</td></tr><tr><td>Click</td><td>0–100%</td></tr><tr><td>Motion</td><td>0–100%</td></tr><tr><td>Mix / Output</td><td>0–100% / −24 to +12 dB</td></tr><tr><td>Slope / Stereo</td><td>12 or 18 dB · Link / Dual / Mono</td></tr>
+</tbody></table></div><div class="visual"><img src="../legacy/v2/docs/img/layout_preview.png" alt="Tubby Filter device layout preview"><p style="color:var(--muted);font-size:11px;margin:10px 0 0">Legacy layout reference — not a screenshot of the current 2.2 beta build.</p></div></div>
+</div></section>
+<section id="install"><div class="wrap split">
+<div class="copy"><div class="eyebrow">04 / Get it running</div><h2>Into your session.</h2><p>Requires Ableton Live 12 Suite, or Live 12 Standard with the Max for Live add-on.</p><ol class="steps"><li>Download the latest <code>.amxd</code> device from the repository.</li><li>Drag <code>Tubby Filter.amxd</code> onto an audio track.</li><li>If Live rejects it, open the included <code>.maxpat</code> in Max and use <em>File → Save As Device…</em>.</li></ol><a class="btn" href="https://github.com/Echolivity/tubby-filter/tree/main/device">Get the device ↗</a></div>
+<div class="visual"><div class="eyebrow">Quick start / LFO</div><h3 style="font-size:25px;margin:12px 0">Give it a little motion.</h3><p style="color:var(--muted)">Map Live's LFO to Filter. Filter and Filter R move through 12 positions and snap to the nearest step.</p><p style="color:var(--muted)">Try Glide at 200–500 ms for smooth sweeps. Set Click to 0 for silent steps; raise Motion to add resonance bloom as the cutoff moves.</p><a href="https://github.com/Echolivity/tubby-filter/blob/main/docs/BUILD_WINDOWS.md">Windows build instructions ↗</a></div>
+</div></section>
+<section id="validation"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">05 / Know what you're hearing</div><h2>Measured. Not overclaimed.</h2></div><p>The project distinguishes automated DSP simulation from native Max for Live testing. Read the validation notes before treating results as a complete platform certification.</p></div>
+<div class="split"><div class="visual"><img src="../reports/v22/img/frequency_response.png" alt="Measured stepped filter frequency response"></div><div class="copy"><h3>V2.2 beta · build 2.2.0-rc5</h3><p>Automated DSP tests run the shipped GenExpr source through GSX on Linux. That is simulation, not native gen~ or Ableton validation.</p><p>The author has confirmed loading, audio output and LFO mapping in Ableton Live 12 on Windows. macOS, older Live versions and the full native QA checklist remain untested.</p><div class="notice">Known issues include a faint transient on hard steps at high Motion, and increased loudness when tones sit on a fast-moving resonance. See the repository's validation notes for details.</div><p><a href="https://github.com/Echolivity/tubby-filter/tree/main/validation">Read validation & known issues ↗</a></p></div></div>
+</div></section>
+</main>
+<footer><div class="wrap footer"><div><strong>ECHOLIVITY TOOLS</strong><br>Built for hands-on music making.</div><div><a href="https://github.com/Echolivity/tubby-filter">GitHub ↗</a> &nbsp;·&nbsp; GPL-3.0 &nbsp;·&nbsp; © 2026</div></div></footer>
+</body></html>
